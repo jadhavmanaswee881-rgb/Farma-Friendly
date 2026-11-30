@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#214d32">
+<meta name="description" content="Your farm, your language, your growth.">
+<title>FARMA-FRIENDLY</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">
+    <span class="mark">🌱</span>
+    <span><b>FARMA-FRIENDLY</b><small>Your Farm. Your Language. Your Growth.</small></span>
+  </a>
+  <div class="topright">
+    <label class="sr" for="language">Language</label>
+    <select id="language">
+      <option value="en">English (India)</option>
+      <option value="as">অসমীয়া · Assamese</option>
+      <option value="bn">বাংলা · Bengali</option>
+      <option value="brx">बड़ो · Bodo</option>
+      <option value="doi">डोगरी · Dogri</option>
+      <option value="gu">ગુજરાતી · Gujarati</option>
+      <option value="hi">हिन्दी · Hindi</option>
+      <option value="kn">ಕನ್ನಡ · Kannada</option>
+      <option value="ks">कॉशुर · Kashmiri</option>
+      <option value="kok">कोंकणी · Konkani</option>
+      <option value="mai">मैथिली · Maithili</option>
+      <option value="ml">മലയാളം · Malayalam</option>
+      <option value="mni">মেইতেই · Manipuri</option>
+      <option value="mr">मराठी · Marathi</option>
+      <option value="ne">नेपाली · Nepali</option>
+      <option value="or">ଓଡ଼ିଆ · Odia</option>
+      <option value="pa">ਪੰਜਾਬੀ · Punjabi</option>
+      <option value="sa">संस्कृतम् · Sanskrit</option>
+      <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ · Santali</option>
+      <option value="sd">سنڌي · Sindhi</option>
+      <option value="ta">தமிழ் · Tamil</option>
+      <option value="te">తెలుగు · Telugu</option>
+      <option value="ur">اردو · Urdu</option>
+      <option disabled>── Dialects ──</option>
+      <option value="ahirani">अहिराणी · Ahirani</option>
+      <option value="awadhi">अवधी · Awadhi</option>
+      <option value="bhojpuri">भोजपुरी · Bhojpuri</option>
+      <option value="braj">ब्रज · Braj</option>
+      <option value="haryanvi">हरियाणवी · Haryanvi</option>
+      <option value="malvani">मालवणी · Malvani</option>
+      <option value="marwari">मारवाड़ी · Marwari</option>
+      <option value="mewari">मेवाड़ी · Mewari</option>
+      <option value="tulu">ತುಳು · Tulu</option>
+      <option value="varhadi">वऱ्हाडी · Varhadi</option>
+    </select>
+    <button id="install" class="install hidden" type="button">Install</button>
+    <button id="authPillBtn" class="auth-pill" type="button">Sign in</button>
+    <button id="profileBtn" class="avatar" type="button" aria-label="Farmer profile">👩🏽‍🌾</button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="welcome">
+    <div>
+      <p class="eyebrow">YOUR FARM COMPANION</p>
+      <h1 id="greeting">Good morning, farmer <span>☀️</span></h1>
+      <p id="subtitle">A little help for a healthier, more rewarding season.</p>
+    </div>
+    <button id="editFarm" class="outline" type="button">＋ My farm</button>
+  </section>
+
+  <section class="weather card">
+    <div class="weathericon" id="weatherIcon">⛅</div>
+    <div class="weatherbody">
+      <div class="row">
+        <strong id="weatherTitle">Local weather</strong>
+        <span class="badge muted" id="weatherStatus">District or GPS</span>
+      </div>
+      <p id="weatherText">Save your district/PIN in My farm or tap ⌖ to check 7-day weather</p>
+      <div id="weatherAlerts" class="weather-alerts hidden"></div>
+      <div id="weatherForecast" class="weather-forecast hidden"></div>
+      <div id="locationBox" class="location-box hidden">
+        <input id="locationQuery" type="text" placeholder="District or 6-digit PIN (e.g. Nashik or 422001)" aria-label="District or PIN code">
+        <button id="applyLocationBtn" class="outline smallbtn" type="button">Check</button>
+        <button id="useGpsBtn" class="outline smallbtn" type="button">Use GPS</button>
+      </div>
+      <small id="weatherMeta">Live 7-day forecast by GPS, district, or PIN · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo</a></small>
+    </div>
+    <button id="setLocation" class="circle" type="button" aria-label="Set location" title="Set district, PIN code, or GPS">⌖</button>
+  </section>
+
+  <nav class="tabs" aria-label="Farm tools">
+    <button class="tab active" data-tab="today" type="button">🏠 <span>Today</span></button>
+    <button class="tab" data-tab="crops" type="button">🌾 <span>Crop help</span></button>
+    <button class="tab" data-tab="markets" type="button">📊 <span>Markets</span></button>
+    <button class="tab" data-tab="farm" type="button">🧾 <span>My farm</span></button>
+  </nav>
+
+  <section class="panel" id="panel-today">
+    <div class="sectionhead">
+      <div>
+        <p class="eyebrow">YOUR SEASON, AT A GLANCE</p>
+        <h2>What would you like help with?</h2>
+      </div>
+    </div>
+    <div class="feature-grid">
+      <button class="feature voice" id="voiceBtn" type="button" aria-pressed="false">
+        <span class="feature-icon">🎙️</span>
+        <b>Ask by voice</b>
+        <small id="voiceSubtext">Speak in your language</small>
+      </button>
+      <button class="feature" data-goto="crops" type="button">
+        <span class="feature-icon">🌿</span>
+        <b>Crop problem?</b>
+        <small>Describe symptoms or add a photo</small>
+      </button>
+      <button class="feature" id="reminderBtn" type="button">
+        <span class="feature-icon">🗓️</span>
+        <b>Season reminders</b>
+        <small>Keep important tasks on track</small>
+      </button>
+      <button class="feature" data-goto="markets" type="button">
+        <span class="feature-icon">🛒</span>
+        <b>Check market prices</b>
+        <small>Compare nearby markets</small>
+      </button>
+    </div>
+
+    <div class="voice-entry card" aria-label="Ask a farming question by text">
+      <label for="voiceQuestion" id="voiceQuestionLabel">Or type your farming question</label>
+      <textarea id="voiceQuestion" rows="2" maxlength="4000" placeholder="e.g. How often should I water my tomato plants?"></textarea>
+      <div class="voice-options">
+        <input id="dialectHint" type="text" maxlength="80" placeholder="Optional dialect/mix hint (e.g. Hinglish, Bhojpuri, Marwari, Tulu)" aria-label="Optional dialect hint">
+        <select id="voiceProvider" class="compact-select" aria-label="Voice AI provider">
+          <option value="auto">AI: Auto (Gemini + ChatGPT + Bhashini)</option>
+          <option value="gemini">AI: Gemini</option>
+          <option value="openai">AI: ChatGPT (OpenAI)</option>
+        </select>
+        <label class="inline-check"><input id="autoSpeak" type="checkbox" checked> Read aloud</label>
+      </div>
+      <div class="voice-actions">
+        <button class="primary" id="askTextBtn" type="button">Ask question</button>
+        <button class="outline smallbtn hidden" id="clearChatBtn" type="button">Clear chat</button>
+      </div>
+    </div>
+
+    <div id="voiceAnswer" class="result chat-thread hidden" aria-live="polite"></div>
+
+    <div class="sectionhead taskhead">
+      <div>
+        <p class="eyebrow">KEEPING ON TRACK</p>
+        <h2>Farm tasks</h2>
+      </div>
+      <button id="addTask" class="textbtn" type="button">＋ Add task</button>
+    </div>
+    <div id="tasks" class="tasks"></div>
+    <div class="note">🌾 <span><b>Local knowledge matters.</b> Advice here is general. Confirm crop treatment and chemical use with your KVK or agriculture officer.</span></div>
+  </section>
+
+  <section class="panel hidden" id="panel-crops">
+    <div class="sectionhead">
+      <div>
+        <p class="eyebrow">CROP CARE</p>
+        <h2>Tell us what you’re seeing</h2>
+      </div>
+    </div>
+    <div class="card formcard">
+      <label for="crop">Crop</label>
+      <input id="crop" placeholder="e.g. rice, cotton, tomato">
+      <label for="symptom">What symptoms do you notice?</label>
+      <textarea id="symptom" rows="4" placeholder="Describe the leaves, stem, fruit, and when it started…"></textarea>
+      <label class="upload">📷 Add a crop photo
+        <input id="photo" type="file" accept="image/*" capture="environment">
+      </label>
+      <div id="photoPreviewWrap" class="photo-preview hidden">
+        <img id="photoPreview" alt="Selected crop photo preview">
+        <div class="photo-meta">
+          <small id="photoFileName"></small>
+          <button id="clearPhotoBtn" class="outline smallbtn" type="button">Remove photo</button>
+        </div>
+      </div>
+      <button class="primary" id="adviceBtn" type="button">Get safe next steps</button>
+      <div id="advice" class="result hidden"></div>
+    </div>
+    <div class="note">⚠️ This app provides AI-assisted crop observations, not a guaranteed diagnosis. Always confirm chemical doses with your local KVK or agriculture department.</div>
+  </section>
+
+  <section class="panel hidden" id="panel-markets">
+    <div class="sectionhead">
+      <div>
+        <p class="eyebrow">SELL WITH CONTEXT</p>
+        <h2>Market price check</h2>
+      </div>
+      <span class="badge muted" id="marketStatus">Daily AGMARKNET data</span>
+    </div>
+    <div class="card formcard">
+      <label for="marketCrop">Crop to compare</label>
+      <input id="marketCrop" placeholder="e.g. soybean, onion, wheat, tomato">
+      <div class="grid2">
+        <div>
+          <label for="marketState">State (optional)</label>
+          <select id="marketState">
+            <option value="">All States</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Bihar">Bihar</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Haryana">Haryana</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Odisha">Odisha</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Telangana">Telangana</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="West Bengal">West Bengal</option>
+          </select>
+        </div>
+        <div>
+          <label for="marketDistrict">District / Mandi (optional)</label>
+          <input id="marketDistrict" placeholder="e.g. Nashik or Indore">
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <label for="qty">Quantity (quintals)</label>
+          <input id="qty" type="number" min="0" placeholder="Your expected harvest">
+        </div>
+        <div>
+          <label for="cost">Estimated transport & fees (₹)</label>
+          <input id="cost" type="number" min="0" placeholder="Optional">
+        </div>
+      </div>
+      <button class="primary" id="marketBtn" type="button">Compare net return</button>
+      <div id="marketResult" class="result hidden"></div>
+    </div>
+    <div class="note">Official AGMARKNET daily wholesale prices (with cached/sample fallback when offline). Match the crop, grade and arrival date before selling.</div>
+  </section>
+
+  <section class="panel hidden" id="panel-farm">
+    <div class="sectionhead">
+      <div>
+        <p class="eyebrow">YOUR FARM, YOUR RECORDS</p>
+        <h2>Farm profile</h2>
+      </div>
+      <span class="badge muted" id="sessionBadge">Checking session…</span>
+    </div>
+
+    <div id="authCard" class="card auth-status-card">
+      <div>
+        <strong id="authSummaryTitle">Account & Sync</strong>
+        <p id="authSummaryText">Sign in to sync your farm profile across devices, or use Demo / Guest Farmer Mode locally.</p>
+      </div>
+      <div class="auth-card-actions">
+        <button id="openAuthBtn" class="primary smallbtn" type="button">Sign in / Sign up</button>
+        <button id="guestToggleBtn" class="outline smallbtn" type="button">Demo / Guest Mode</button>
+        <button id="signOutBtn" class="outline smallbtn hidden" type="button">Sign out</button>
+      </div>
+    </div>
+
+    <div id="farmAuthGate" class="card gate-card hidden">
+      <strong>🔒 Protected farm records</strong>
+      <p>Sign in with Email/Password or Google to access and sync your private farm profile, or enable temporary Demo / Guest Farmer Mode for local testing.</p>
+      <div class="auth-card-actions">
+        <button id="gateSignInBtn" class="primary smallbtn" type="button">Sign in</button>
+        <button id="gateGuestBtn" class="outline smallbtn" type="button">Continue as Guest Farmer</button>
+      </div>
+    </div>
+
+    <div id="farmFormCard" class="card formcard">
+      <label for="farmer">Your name</label>
+      <input id="farmer" placeholder="Name">
+      <label for="district">District / village / 6-digit PIN</label>
+      <input id="district" placeholder="e.g. Nashik, Maharashtra or 422001">
+      <label for="farmCrop">Main crop</label>
+      <input id="farmCrop" placeholder="What are you growing?">
+      <label for="land">Farm area & unit</label>
+      <input id="land" placeholder="e.g. 2 acres">
+      <label for="sowing">Sowing date</label>
+      <input id="sowing" type="date">
+      <button class="primary" id="saveFarm" type="button">Save farm profile</button>
+      <button class="outline" id="accountBtn" type="button">Continue with Google</button>
+    </div>
+    <p class="privacy">🔒 Farm records stay on this device unless you sign in to sync with Firestore.</p>
+  </section>
+</main>
+
+<footer>Made for the people who feed us. <span>🌾</span></footer>
+
+<dialog id="modal">
+  <form method="dialog">
+    <button class="x" aria-label="Close" value="cancel">×</button>
+    <p class="eyebrow">FARMA-FRIENDLY</p>
+    <h2 id="modalTitle">Add a farm task</h2>
+    <label for="taskInput">Task</label>
+    <input id="taskInput" placeholder="e.g. Check irrigation channels">
+    <label for="taskDate">Due date</label>
+    <input id="taskDate" type="date">
+    <button id="saveTask" class="primary" value="default">Save task</button>
+  </form>
+</dialog>
+
+<dialog id="authModal">
+  <form method="dialog" novalidate>
+    <button class="x" type="button" id="closeAuthModal" aria-label="Close">×</button>
+    <p class="eyebrow">FARMA-FRIENDLY ACCOUNT</p>
+    <h2 id="authModalTitle">Sign in to your farm</h2>
+    <div class="auth-tabs" role="tablist">
+      <button id="authTabSignIn" class="auth-tab active" type="button">Sign in</button>
+      <button id="authTabSignUp" class="auth-tab" type="button">Create account</button>
+    </div>
+    <div id="authNameWrap" class="hidden">
+      <label for="authName">Farmer name</label>
+      <input id="authName" type="text" autocomplete="name" placeholder="Your name">
+    </div>
+    <label for="authEmail">Email address</label>
+    <input id="authEmail" type="email" autocomplete="email" placeholder="farmer@example.com">
+    <label for="authPassword">Password</label>
+    <input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimum 6 characters">
+    <div id="authError" class="inline-error hidden" role="alert"></div>
+    <button id="authSubmitBtn" class="primary" type="submit">Sign in with Email</button>
+    <button id="authGoogleBtn" class="outline" type="button">Continue with Google</button>
+    <div class="auth-footer-links">
+      <button id="authResetBtn" class="textbtn" type="button">Forgot password?</button>
+      <button id="authGuestBtn" class="textbtn" type="button">Use Demo / Guest Mode</button>
+    </div>
+    <small id="authEnvHint" class="muted-note"></small>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="firebase-config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

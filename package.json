@@ -1,0 +1,11 @@
+{
+  "name": "farma-friendly-app",
+  "private": true,
+  "version": "1.2.0",
+  "type": "module",
+  "scripts": {
+    "check": "node check-project.mjs",
+    "test": "node tests/run-tests.mjs",
+    "dev": "node dev-server.mjs"
+  }
+}
