@@ -6,3 +6,10 @@ node_modules/
 functions/.secret.local
 firebase-debug.log
 ui-debug.log
+
+.config.zip
+.env.*
+!.env.example
+functions/.secret*
+dev-server.backup.mjs
+tests/functions/

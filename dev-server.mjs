@@ -172,6 +172,6 @@ const server = createServer(async (req, res) => {
   res.end(readFileSync(filePath));
 });
 
-server.listen(port, () => {
-  console.log(`FARMA-FRIENDLY local server running at http://localhost:${port}/?localTest=1`);
+server.listen(port, '0.0.0.0', () => {
+  console.log(`FARMA-FRIENDLY server running on port ${port}`);
 });
