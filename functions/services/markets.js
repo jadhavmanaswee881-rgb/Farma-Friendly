@@ -272,8 +272,11 @@ async function getMandiPrices({ commodity, state = '', district = '', apiKey = '
         marketCache.set(cacheKey, { ts: Date.now(), payload });
         return payload;
       }
-      liveNotice = 'No live AGMARKNET rows matched this filter today; showing sample reference prices.';
+      liveNotice = 'No live AGMARKNET rows matched this filter today; showing sample reference prices.'
     } catch (err) {
+    console.error('[AGMARKNET] Fetch error:', err);
+    console.error('[AGMARKNET] Error cause:', err?.cause);
+
       if (cached) {
         return {
           ...cached.payload,
